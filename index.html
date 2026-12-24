@@ -2,16 +2,322 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8">
-  <title>เว็บไซต์ประชาสัมพันธ์โรงเรียน</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>วิทยาลัยเทคนิคตรัง - Trang Technical College</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Prompt & Sarabun -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background-color: #F8FAFC;
+      color: #1F2937;
+    }
+    h1, h2, h3, h4, nav, .font-prompt {
+      font-family: 'Prompt', sans-serif;
+    }
+  </style>
 </head>
-<body>
-  <h1>เว็บไซต์ประชาสัมพันธ์โรงเรียน</h1>
-  <p>ยินดีต้อนรับ</p>
+<body class="min-h-screen flex flex-col">
 
-  <h2>ข่าวสารและกิจกรรม</h2>
-  <ul>
-    <li>ข่าวประชาสัมพันธ์</li>
-    <li>กิจกรรมโรงเรียน</li>
-  </ul>
+  <!-- 1. Top Utility Bar -->
+  <div class="bg-gray-100 border-b border-gray-200 text-xs text-gray-600">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between">
+      <div class="flex items-center space-x-4">
+        <span><i class="fa-solid fa-bullhorn text-[#8B0029] mr-1.5"></i> ยินดีต้อนรับสู่เว็บไซต์ประชาสัมพันธ์วิทยาลัยเทคนิคตรัง</span>
+        <span class="hidden sm:inline"><i class="fa-solid fa-phone text-[#8B0029] mr-1"></i> โทร. 075-218-100</span>
+      </div>
+      <div class="flex items-center space-x-3">
+        <a href="#" class="hover:text-[#8B0029] transition"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#" class="hover:text-[#8B0029] transition"><i class="fa-brands fa-youtube"></i></a>
+        <a href="#" class="hover:text-[#8B0029] transition"><i class="fa-brands fa-line"></i></a>
+        <span class="text-gray-300">|</span>
+        <span class="font-medium text-[#8B0029]">TH</span> / <a href="#" class="hover:text-[#8B0029]">EN</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Main Header / Navigation Bar -->
+  <header class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Logo & Brand Name -->
+      <a href="#" class="flex items-center space-x-3">
+        <!-- แทนที่ src="images.jpg" หากวางไฟล์โลโก้ไว้ในโฟลเดอร์เดียวกัน -->
+        <div class="w-12 h-12 rounded-full bg-[#8B0029] text-[#F4C430] flex items-center justify-center border-2 border-[#F4C430] shadow-sm overflow-hidden flex-shrink-0">
+          <img src="images.jpg" alt="โลโก้วิทยาลัยเทคนิคตรัง" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <i class="fa-solid fa-graduation-cap text-xl hidden"></i>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold text-[#8B0029] leading-tight">วิทยาลัยเทคนิคตรัง</h1>
+          <p class="text-[11px] text-gray-500 font-prompt tracking-wide">Trang Technical College</p>
+        </div>
+      </a>
+
+      <!-- Desktop Menu -->
+      <nav class="hidden lg:flex items-center space-x-6 text-sm font-medium text-gray-700">
+        <a href="#" class="text-[#8B0029] font-semibold border-b-2 border-[#8B0029] pb-1">หน้าแรก</a>
+        <a href="#about" class="hover:text-[#8B0029] transition">เกี่ยวกับเรา</a>
+        <a href="#news" class="hover:text-[#8B0029] transition">ข่าวประชาสัมพันธ์</a>
+        <a href="#activities" class="hover:text-[#8B0029] transition">กิจกรรมวิทยาลัย</a>
+        <a href="#services" class="hover:text-[#8B0029] transition">บริการนักเรียน</a>
+        <a href="#contact" class="hover:text-[#8B0029] transition">ติดต่อเรา</a>
+        <a href="#" class="bg-[#8B0029] hover:bg-[#6e0020] text-white px-4 py-2 rounded-full text-xs font-medium transition shadow-sm">
+          เข้าสู่ระบบ / ติดต่อ
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="menuBtn" class="lg:hidden text-gray-700 hover:text-[#8B0029] p-2">
+        <i class="fa-solid fa-bars text-2xl"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-gray-100 px-4 py-3 space-y-2 text-sm font-prompt">
+      <a href="#" class="block py-2 text-[#8B0029] font-semibold">หน้าแรก</a>
+      <a href="#about" class="block py-2 text-gray-700 hover:text-[#8B0029]">เกี่ยวกับเรา</a>
+      <a href="#news" class="block py-2 text-gray-700 hover:text-[#8B0029]">ข่าวประชาสัมพันธ์</a>
+      <a href="#activities" class="block py-2 text-gray-700 hover:text-[#8B0029]">กิจกรรมวิทยาลัย</a>
+      <a href="#services" class="block py-2 text-gray-700 hover:text-[#8B0029]">บริการนักเรียน</a>
+      <a href="#contact" class="block py-2 text-gray-700 hover:text-[#8B0029]">ติดต่อเรา</a>
+      <a href="#" class="block text-center bg-[#8B0029] text-white py-2 rounded-lg mt-2">เข้าสู่ระบบ / ติดต่อ</a>
+    </div>
+  </header>
+
+  <!-- 3. Hero Section -->
+  <section class="relative bg-gray-900 overflow-hidden">
+    <img 
+      src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1600&q=80" 
+      alt="อาคารเรียนวิทยาลัยเทคนิคตรัง" 
+      class="w-full h-[380px] sm:h-[450px] object-cover opacity-75"
+    >
+    <div class="absolute inset-0 bg-gradient-to-r from-[#4a0016]/90 via-[#8B0029]/60 to-transparent flex items-center">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div class="max-w-xl text-white">
+          <p class="text-[#F4C430] font-prompt font-medium text-sm sm:text-base mb-1">ยินดีต้อนรับสู่</p>
+          <h2 class="text-3xl sm:text-5xl font-bold leading-tight mb-3">วิทยาลัยเทคนิคตรัง</h2>
+          <p class="text-gray-100 text-sm sm:text-base mb-6 leading-relaxed">
+            มุ่งมั่นจัดการศึกษาอาชีวศึกษา พัฒนาคุณธรรม นำนวัตกรรมสู่สากล สร้างกำลังคนคุณภาพตอบโจทย์ภาคอุตสาหกรรม
+          </p>
+          <div class="flex flex-wrap gap-3 font-prompt text-sm">
+            <a href="#news" class="bg-[#F4C430] hover:bg-[#e0b225] text-[#4a0016] font-semibold px-6 py-2.5 rounded-lg transition shadow-md">
+              ประกาศและข่าวสารล่าสุด
+            </a>
+            <a href="#about" class="bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/60 text-white px-6 py-2.5 rounded-lg transition">
+              ทำความรู้จักวิทยาลัย
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Quick Links Bar -->
+  <section id="services" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-10 w-full">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+      <a href="#" class="bg-white hover:shadow-lg transition rounded-xl p-4 sm:p-5 shadow-md border border-gray-100 flex items-center space-x-3.5 group">
+        <div class="w-11 h-11 rounded-lg bg-[#8B0029]/10 text-[#8B0029] group-hover:bg-[#8B0029] group-hover:text-white transition flex items-center justify-center flex-shrink-0">
+          <i class="fa-regular fa-calendar-days text-xl"></i>
+        </div>
+        <div>
+          <h3 class="font-semibold text-sm sm:text-base text-gray-800">ปฏิทินการศึกษา</h3>
+          <p class="text-xs text-gray-500 hidden sm:block">กำหนดการภาคเรียน 2569</p>
+        </div>
+      </a>
+
+      <a href="#" class="bg-white hover:shadow-lg transition rounded-xl p-4 sm:p-5 shadow-md border border-gray-100 flex items-center space-x-3.5 group">
+        <div class="w-11 h-11 rounded-lg bg-[#8B0029]/10 text-[#8B0029] group-hover:bg-[#8B0029] group-hover:text-white transition flex items-center justify-center flex-shrink-0">
+          <i class="fa-regular fa-clock text-xl"></i>
+        </div>
+        <div>
+          <h3 class="font-semibold text-sm sm:text-base text-gray-800">ตารางเรียน/ตารางสอบ</h3>
+          <p class="text-xs text-gray-500 hidden sm:block">ตรวจสอบตารางประจำแผนก</p>
+        </div>
+      </a>
+
+      <a href="#" class="bg-white hover:shadow-lg transition rounded-xl p-4 sm:p-5 shadow-md border border-gray-100 flex items-center space-x-3.5 group">
+        <div class="w-11 h-11 rounded-lg bg-[#8B0029]/10 text-[#8B0029] group-hover:bg-[#8B0029] group-hover:text-white transition flex items-center justify-center flex-shrink-0">
+          <i class="fa-solid fa-laptop-code text-xl"></i>
+        </div>
+        <div>
+          <h3 class="font-semibold text-sm sm:text-base text-gray-800">ระบบสารสนเทศ</h3>
+          <p class="text-xs text-gray-500 hidden sm:block">ระบบ ศธ.02 / เกรดออนไลน์</p>
+        </div>
+      </a>
+
+      <a href="#" class="bg-white hover:shadow-lg transition rounded-xl p-4 sm:p-5 shadow-md border border-gray-100 flex items-center space-x-3.5 group">
+        <div class="w-11 h-11 rounded-lg bg-[#8B0029]/10 text-[#8B0029] group-hover:bg-[#8B0029] group-hover:text-white transition flex items-center justify-center flex-shrink-0">
+          <i class="fa-regular fa-file-lines text-xl"></i>
+        </div>
+        <div>
+          <h3 class="font-semibold text-sm sm:text-base text-gray-800">ดาวน์โหลดเอกสาร</h3>
+          <p class="text-xs text-gray-500 hidden sm:block">แบบฟอร์มคำร้องต่าง ๆ</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- 5. Latest News Section -->
+  <section id="news" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 w-full">
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900 flex items-center gap-2">
+          <span class="w-1.5 h-7 bg-[#8B0029] rounded-full inline-block"></span>
+          ข่าวประชาสัมพันธ์ล่าสุด
+        </h2>
+      </div>
+      <a href="#" class="text-sm font-prompt font-medium text-[#8B0029] hover:underline flex items-center gap-1">
+        ดูทั้งหมด <i class="fa-solid fa-chevron-right text-xs"></i>
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- News Card 1 -->
+      <article class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition border border-gray-100 flex flex-col">
+        <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=800&q=80" alt="ข่าวที่ 1" class="w-full h-48 object-cover">
+        <div class="p-5 flex-1 flex flex-col">
+          <div class="flex items-center justify-between text-xs mb-2.5">
+            <span class="bg-[#8B0029]/10 text-[#8B0029] font-medium px-2.5 py-0.5 rounded-full font-prompt">ประชาสัมพันธ์</span>
+            <span class="text-gray-400">24 ธ.ค. 2569</span>
+          </div>
+          <h3 class="font-bold text-base text-gray-900 mb-2 leading-snug line-clamp-2">
+            นักศึกษาวิทยาลัยเทคนิคตรัง คว้ารางวัลชนะเลิศการแข่งขันทักษะวิชาชีพ ระดับชาติ
+          </h3>
+          <p class="text-sm text-gray-600 mb-4 line-clamp-2 flex-1">
+            ขอแสดงความยินดีกับคณะครูและนักศึกษาแผนกวิชาช่างยนต์และเทคโนโลยีสารสนเทศที่สร้างชื่อเสียงให้แก่วิทยาลัย...
+          </p>
+          <a href="#" class="text-sm font-prompt font-medium text-[#8B0029] hover:text-[#6e0020] inline-flex items-center gap-1">
+            อ่านต่อ <i class="fa-solid fa-arrow-right text-xs"></i>
+          </a>
+        </div>
+      </article>
+
+      <!-- News Card 2 -->
+      <article class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition border border-gray-100 flex flex-col">
+        <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=800&q=80" alt="ข่าวที่ 2" class="w-full h-48 object-cover">
+        <div class="p-5 flex-1 flex flex-col">
+          <div class="flex items-center justify-between text-xs mb-2.5">
+            <span class="bg-[#F4C430]/25 text-[#8a6500] font-medium px-2.5 py-0.5 rounded-full font-prompt">กิจกรรม</span>
+            <span class="text-gray-400">18 ธ.ค. 2569</span>
+          </div>
+          <h3 class="font-bold text-base text-gray-900 mb-2 leading-snug line-clamp-2">
+            ประมวลภาพกิจกรรมการแข่งขันกีฬาสีภายใน ประจำปีการศึกษา 2569
+          </h3>
+          <p class="text-sm text-gray-600 mb-4 line-clamp-2 flex-1">
+            บรรยากาศเต็มไปด้วยความสนุกสนานและความสามัคคีของนักเรียน นักศึกษาทุกแผนกวิชา ณ สนามกีฬาวิทยาลัย...
+          </p>
+          <a href="#" class="text-sm font-prompt font-medium text-[#8B0029] hover:text-[#6e0020] inline-flex items-center gap-1">
+            อ่านต่อ <i class="fa-solid fa-arrow-right text-xs"></i>
+          </a>
+        </div>
+      </article>
+
+      <!-- News Card 3 -->
+      <article class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition border border-gray-100 flex flex-col">
+        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80" alt="ข่าวที่ 3" class="w-full h-48 object-cover">
+        <div class="p-5 flex-1 flex flex-col">
+          <div class="flex items-center justify-between text-xs mb-2.5">
+            <span class="bg-blue-50 text-blue-700 font-medium px-2.5 py-0.5 rounded-full font-prompt">รับสมัคร</span>
+            <span class="text-gray-400">12 ธ.ค. 2569</span>
+          </div>
+          <h3 class="font-bold text-base text-gray-900 mb-2 leading-snug line-clamp-2">
+            เปิดรับสมัครนักศึกษาใหม่ ประจำปีการศึกษา 2570 รอบโควตาพิเศษ
+          </h3>
+          <p class="text-sm text-gray-600 mb-4 line-clamp-2 flex-1">
+            ระดับ ปวช. และ ปวส. สามารถสมัครผ่านระบบออนไลน์ได้ตั้งแต่วันนี้เป็นต้นไป สอบถามรายละเอียดเพิ่มเติมได้ที่งานทะเบียน...
+          </p>
+          <a href="#" class="text-sm font-prompt font-medium text-[#8B0029] hover:text-[#6e0020] inline-flex items-center gap-1">
+            อ่านต่อ <i class="fa-solid fa-arrow-right text-xs"></i>
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 6. Activity Highlights Bar -->
+  <section id="activities" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14 w-full">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <a href="#" class="bg-white rounded-xl p-3 shadow-sm hover:shadow-md transition border border-gray-100 flex items-center space-x-3">
+        <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=150&q=80" alt="ค่ายวิชาการ" class="w-12 h-12 rounded-lg object-cover">
+        <span class="font-prompt text-sm font-medium text-gray-800">กิจกรรมค่ายวิชาการ</span>
+      </a>
+      <a href="#" class="bg-white rounded-xl p-3 shadow-sm hover:shadow-md transition border border-gray-100 flex items-center space-x-3">
+        <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=150&q=80" alt="วันไหว้ครู" class="w-12 h-12 rounded-lg object-cover">
+        <span class="font-prompt text-sm font-medium text-gray-800">พิธีไหว้ครูประจำปี</span>
+      </a>
+      <a href="#" class="bg-white rounded-xl p-3 shadow-sm hover:shadow-md transition border border-gray-100 flex items-center space-x-3">
+        <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=150&q=80" alt="สัปดาห์ห้องสมุด" class="w-12 h-12 rounded-lg object-cover">
+        <span class="font-prompt text-sm font-medium text-gray-800">งานสัปดาห์ห้องสมุด</span>
+      </a>
+      <a href="#" class="bg-white rounded-xl p-3 shadow-sm hover:shadow-md transition border border-gray-100 flex items-center space-x-3">
+        <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=150&q=80" alt="จิตอาสา" class="w-12 h-12 rounded-lg object-cover">
+        <span class="font-prompt text-sm font-medium text-gray-800">กิจกรรมจิตอาสา</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 7. Footer -->
+  <footer id="contact" class="bg-[#8B0029] text-white mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <!-- Info -->
+        <div class="md:col-span-2">
+          <div class="flex items-center space-x-3 mb-3">
+            <div class="w-10 h-10 rounded-full bg-white text-[#8B0029] flex items-center justify-center border-2 border-[#F4C430] overflow-hidden">
+              <img src="images.jpg" alt="โลโก้" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <i class="fa-solid fa-graduation-cap hidden"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-lg leading-tight">วิทยาลัยเทคนิคตรัง</h3>
+              <p class="text-xs text-[#F4C430]">Trang Technical College</p>
+            </div>
+          </div>
+          <p class="text-sm text-gray-200 leading-relaxed max-w-md">
+            เลขที่ 92 ถนนตรัง-ปะเหลียน ตำบลบ้านควน อำเภอเมืองตรัง จังหวัดตรัง 92000<br>
+            โทร: 075-218-100 | อีเมล: saraban@trangtc.ac.th
+          </p>
+        </div>
+
+        <!-- Quick Nav -->
+        <div>
+          <h4 class="font-semibold text-[#F4C430] mb-3 text-sm">เมนูหลัก</h4>
+          <ul class="space-y-2 text-sm text-gray-200">
+            <li><a href="#" class="hover:text-white transition">หน้าแรก</a></li>
+            <li><a href="#about" class="hover:text-white transition">เกี่ยวกับเรา</a></li>
+            <li><a href="#news" class="hover:text-white transition">ข่าวประชาสัมพันธ์</a></li>
+            <li><a href="#activities" class="hover:text-white transition">กิจกรรมวิทยาลัย</a></li>
+          </ul>
+        </div>
+
+        <!-- External & Social -->
+        <div>
+          <h4 class="font-semibold text-[#F4C430] mb-3 text-sm">ติดตามข่าวสาร</h4>
+          <div class="flex space-x-3 mb-4">
+            <a href="#" class="w-9 h-9 rounded-full bg-white/15 hover:bg-[#F4C430] hover:text-[#4a0016] flex items-center justify-center transition"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="w-9 h-9 rounded-full bg-white/15 hover:bg-[#F4C430] hover:text-[#4a0016] flex items-center justify-center transition"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" class="w-9 h-9 rounded-full bg-white/15 hover:bg-[#F4C430] hover:text-[#4a0016] flex items-center justify-center transition"><i class="fa-brands fa-line"></i></a>
+          </div>
+          <p class="text-xs text-gray-300">สังกัดสำนักงานคณะกรรมการการอาชีวศึกษา (สอศ.)</p>
+        </div>
+      </div>
+    </div>
+    <div class="bg-[#64001d] py-3 text-center text-xs text-gray-300">
+      © 2569 วิทยาลัยเทคนิคตรัง. สงวนลิขสิทธิ์
+    </div>
+  </footer>
+
+  <!-- Mobile Menu Toggle Script -->
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+  </script>
 </body>
 </html>
